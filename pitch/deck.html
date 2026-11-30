@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Zill — Pitch Deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #f3eee4; background: #061b1d; }
+.s { width: 1280px; height: 720px; padding: 58px 76px 64px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column;
+  background: radial-gradient(900px 520px at 88% 0%, rgba(255, 180, 80, .16), transparent 60%), linear-gradient(160deg, #0c2f31 0%, #071e20 75%); }
+.s.sand { background: #f6efe3; color: #1b2329; }
+.kicker { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; text-transform: uppercase; letter-spacing: 2.4px; font-size: 14px; color: #ffc83d; margin-bottom: 14px; }
+.kicker .t { background: rgba(255, 200, 61, .15); border: 1px solid rgba(255, 200, 61, .35); border-radius: 999px; padding: 3px 10px; letter-spacing: 1px; font-size: 12px; }
+.sand .kicker { color: #b86a12; } .sand .kicker .t { background: #fbe6c8; border-color: #f0c98f; }
+h1 { font-size: 92px; margin: 0; letter-spacing: -2px; line-height: 1; }
+h2 { font-size: 44px; margin: 0 0 26px; letter-spacing: -.6px; line-height: 1.12; }
+p { font-size: 22px; line-height: 1.45; margin: 0 0 14px; }
+.muted { color: #9db4b0; } .sand .muted { color: #6a737b; }
+.gold { color: #ffc83d; } .teal { color: #6ff0e4; } .sun { color: #ff9a4a; }
+.logo { width: 112px; height: 112px; border-radius: 30px; display: grid; place-items: center; font-size: 54px; color: #fff; background: linear-gradient(140deg, #1fc2b6, #0b5f5c); box-shadow: 0 20px 60px rgba(25, 179, 169, .45); }
+.row { display: flex; gap: 34px; align-items: center; flex: 1; }
+.col { flex: 1; min-width: 0; }
+.shot { width: 100%; border-radius: 16px; box-shadow: 0 18px 50px rgba(0, 0, 0, .45); border: 1px solid rgba(255,255,255,.12); display: block; }
+.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.tile { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; padding: 18px 20px; }
+.tile b { display: block; font-size: 21px; margin-bottom: 4px; } .tile span { font-size: 16.5px; color: #b9cbc7; line-height: 1.35; display: block; }
+.sand .tile { background: #fff; border-color: #eadfcd; } .sand .tile span { color: #5d6670; }
+.stat { font-size: 64px; font-weight: 800; line-height: 1; letter-spacing: -1.5px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.stats div { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; padding: 18px; }
+.stats b { display: block; font-size: 40px; color: #ffc83d; letter-spacing: -1px; } .stats span { font-size: 15px; color: #9db4b0; }
+.flow { display: flex; gap: 10px; align-items: stretch; margin-bottom: 22px; }
+.flow .tile { flex: 1; } .arrow { align-self: center; font-size: 28px; color: #ffc83d; }
+.big { font-size: 150px; font-weight: 800; line-height: .9; letter-spacing: -4px; color: #ff9a4a; }
+ul.clean { list-style: none; padding: 0; margin: 0; } ul.clean li { font-size: 22px; margin: 0 0 14px; padding-left: 34px; position: relative; line-height: 1.35; }
+ul.clean li::before { content: attr(data-i); position: absolute; left: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 18px; } td, th { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,.12); text-align: left; } th { color: #9db4b0; font-weight: 600; }
+.foot { position: absolute; bottom: 22px; left: 76px; right: 76px; font-size: 13px; color: #7f9794; display: flex; justify-content: space-between; }
+.sand .foot { color: #8a8f94; }
+.demo-badge { display: inline-flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; background: linear-gradient(90deg, #ffd56b, #ff9a4a); color: #08292a; border-radius: 999px; padding: 14px 30px; box-shadow: 0 14px 40px rgba(255, 143, 63, .35); }
+.dot { width: 14px; height: 14px; border-radius: 50%; background: #d61f3a; box-shadow: 0 0 0 6px rgba(214, 31, 58, .25); }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.thumbs figure { margin: 0; } .thumbs img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); display: block; }
+.thumbs figcaption { font-size: 14px; color: #9db4b0; margin-top: 6px; }
+</style></head><body>
+
+<!-- 1 · TITLE -->
+<section class="s" style="justify-content:center">
+  <div class="row" style="gap:60px">
+    <div class="col" style="flex:1.1">
+      <div class="logo" style="margin-bottom:28px">ظل</div>
+      <h1>Zill</h1>
+      <p style="font-size:30px;margin-top:16px;font-weight:600">In Dubai, the fastest walk isn't always the best one.</p>
+      <p class="muted" style="font-size:20px;margin-top:22px">Team Zypher · Smart Cities / Urban Mobility · Hack After Hours 2026</p>
+    </div>
+    <div class="col"><img class="shot" src="assets/walk.jpg" alt="Zill app"></div>
+  </div>
+</section>
+
+<!-- 2 · PROBLEM -->
+<section class="s sand">
+  <div class="kicker">The problem <span class="t">~1 min</span></div>
+  <h2>Google Maps knows the fastest route.<br>It has no idea where the sun is.</h2>
+  <div class="row" style="align-items:flex-start;gap:56px">
+    <div class="col" style="flex:.9">
+      <div class="big">2–4%</div>
+      <p style="font-size:24px;margin-top:14px">of the fastest walk in Academic City is in shade between <b>9 AM and 3:30 PM</b>.</p>
+      <p class="muted" style="font-size:16px">Our analysis of 500 random walks per time of day.</p>
+    </div>
+    <div class="col">
+      <ul class="clean">
+        <li data-i="🏙">Dubai 2040 plan: a walkable <b>"20-minute city"</b>, but streets are too hot to walk for much of the year</li>
+        <li data-i="🧓">Students, riders, outdoor workers, the <b>elderly and children</b> walk in direct sun anyway</li>
+        <li data-i="⏱">Shade <b>moves every minute</b>, so no static map can show it</li>
+        <li data-i="❓">Nobody can tell you <b>which path is in shade right now</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Zill · Team Zypher</span><span>2</span></div>
+</section>
+
+<!-- 3 · SOLUTION -->
+<section class="s">
+  <div class="kicker">Our solution</div>
+  <h2>A walking map that knows where the shade is, <span class="gold">every minute</span></h2>
+  <div class="tiles">
+    <div class="tile"><b>☂ Shadiest vs fastest route</b><span>The sun simulated over 255 buildings and 2.2 ha of tree canopy. A ribbon shows every sunny and shady stretch.</span></div>
+    <div class="tile"><b>☀️ Drag the sun · 🚶 Walk it in 3D</b><span>See the shade at any time of day, then walk the route and watch it switch between sun and shade.</span></div>
+    <div class="tile"><b>🧓 Who's walking? · ❄️ Cool stops</b><span>Elderly, kids or a health condition get a heat-risk check, plus an air-conditioned stop to break up long sunny stretches.</span></div>
+    <div class="tile"><b>🔥 Heat vision · 🛰 Satellite truth</b><span>Our AI's ground temperature on every footpath, checked against what the Landsat satellite actually measured.</span></div>
+  </div>
+  <div class="foot"><span>Runs in any browser. No server, no API keys. The 3D view works offline.</span><span>3</span></div>
+</section>
+
+<!-- 4 · LIVE DEMO -->
+<section class="s" style="justify-content:center;align-items:center;text-align:center">
+  <div class="kicker">Live demo <span class="t">~2 min</span></div>
+  <div class="demo-badge"><span class="dot"></span>Let's go for a walk</div>
+  <div class="thumbs" style="width:100%">
+    <figure><img src="assets/walk.jpg" alt=""><figcaption>Shadiest route: 4 min less sun for 20 s more walking</figcaption></figure>
+    <figure><img src="assets/cool.jpg" alt=""><figcaption>Elderly walker: 15 → 9 min of unbroken sun with a cool stop</figcaption></figure>
+    <figure><img src="assets/truth.jpg" alt=""><figcaption>AI prediction vs satellite measurement (r = 0.58)</figcaption></figure>
+  </div>
+  <div class="foot"><span>Backup screenshots if the live demo can't run</span><span>4</span></div>
+</section>
+
+<!-- 5 · AI: HOW -->
+<section class="s">
+  <div class="kicker">The AI <span class="t">~1 min</span></div>
+  <h2>We trained it on what the satellite actually saw</h2>
+  <div class="flow">
+    <div class="tile"><b>🛰 18 Landsat scenes</b><span>Real ground temperature over Academic City, one cloud-free pass a month (2024–25)</span></div>
+    <div class="arrow">→</div>
+    <div class="tile"><b>☀️ Simulated shade</b><span>Shade of every 30 m pixel <b>at the exact minute</b> the satellite passed</span></div>
+    <div class="arrow">→</div>
+    <div class="tile"><b>🌳 + trees, buildings, surface</b><span>Meta's AI canopy map, OpenStreetMap, vegetation index</span></div>
+    <div class="arrow">→</div>
+    <div class="tile"><b>🤖 Gradient-boosted model</b><span>171,072 pixels → ground temperature on <b>every footpath, live</b></span></div>
+  </div>
+  <div class="stats">
+    <div><b>±0.85°C</b><span>error on neighbourhoods it never saw</span></div>
+    <div><b>48%</b><span>less error than a no-model baseline</span></div>
+    <div><b>R² 0.69</b><span>spatial cross-validation</span></div>
+    <div><b>#1</b><span>street-level factor after season: <b>shade</b></span></div>
+  </div>
+  <div class="foot"><span>We caught a confounder: winter has longer shadows <i>and</i> cooler ground, so we controlled for sun angle.</span><span>5</span></div>
+</section>
+
+<!-- 6 · AI: TESTED -->
+<section class="s">
+  <div class="kicker">How we tested it</div>
+  <h2>Checked against the satellite, and on 2,500 test trips</h2>
+  <div class="row" style="align-items:flex-start;gap:36px">
+    <div class="col" style="flex:1.15"><img class="shot" src="assets/truth.jpg" alt="Satellite truth"></div>
+    <div class="col">
+      <p><span class="stat teal">r = 0.58</span><br><span style="font-size:18px">AI prediction vs Landsat measurement, same moment (19 Jul 2025, 10:46 AM), across 5,179 path segments</span></p>
+      <table>
+        <tr><th>Trips at…</th><th>Sun avoided</th><th>Extra walk</th></tr>
+        <tr><td>9:00</td><td class="gold">66 s</td><td>22 s</td></tr>
+        <tr><td>10:30</td><td class="gold">70 s</td><td>18 s</td></tr>
+        <tr><td>15:30</td><td class="gold">69 s</td><td>18 s</td></tr>
+      </table>
+      <p style="font-size:17px;margin-top:12px" class="muted">Median over improved trips (500 random trips per time). Zill avoids <b style="color:#fff">3–4× more sun</b> than it adds in walking.</p>
+    </div>
+  </div>
+  <div class="foot"><span>eval/heat_model_report.json · eval/route_eval.json · tests/smoke_test.js</span><span>6</span></div>
+</section>
+
+<!-- 7 · IMPACT -->
+<section class="s sand">
+  <div class="kicker">Impact and what's next <span class="t">~1 min</span></div>
+  <h2>Shade is infrastructure. Zill makes it visible.</h2>
+  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+    <div class="tile"><b>🎓 Students and residents</b><span>Cooler walks between campuses, homes and bus stops, at no cost.</span></div>
+    <div class="tile"><b>🧓 Vulnerable walkers</b><span>Heat-risk checks and cool stops for the elderly, children and people with health conditions.</span></div>
+    <div class="tile"><b>🏙 The city</b><span>Data on where people walk in full sun: evidence for future trees and shaded walkways.</span></div>
+  </div>
+  <p style="font-size:22px;margin-top:30px"><b>Next:</b> all 80 Dubai areas · official 3D building heights · RTA bus data for walk + bus trips · "this shade is gone" reports · a heat-safety mode for outdoor workers</p>
+  <div class="foot"><span>Data: © OpenStreetMap (ODbL) · Meta &amp; WRI canopy height (CC BY 4.0) · USGS Landsat · ERA5 / Open-Meteo</span><span>7</span></div>
+</section>
+
+<!-- 8 · THANK YOU -->
+<section class="s" style="justify-content:center;align-items:center;text-align:center">
+  <div class="logo" style="margin-bottom:26px">ظل</div>
+  <h1 style="font-size:70px">Walk Dubai in the shade.</h1>
+  <p class="muted" style="margin-top:20px">Zill · Team Zypher · Thank you, and over to your questions</p>
+</section>
+</body></html>

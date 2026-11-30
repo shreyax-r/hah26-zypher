@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zill — Walk Dubai in the Shade</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+<div id="map" aria-label="Map of Dubai International Academic City"></div>
+
+<!-- ============ INTRO ============ -->
+<div id="intro">
+  <div class="intro-sun"></div>
+  <div class="intro-inner">
+    <div class="big-logo">ظل</div>
+    <h1>Zill</h1>
+    <p class="tag">In Dubai, the fastest walk isn't always the best one.</p>
+    <p class="sub">Zill simulates the sun over every building and tree, minute by minute, and finds the shadiest way to walk.</p>
+    <div class="intro-stats">
+      <div><b>255</b><span>buildings casting shadows</span></div>
+      <div><b>2.2 ha</b><span>tree canopy mapped by AI</span></div>
+      <div><b>18</b><span>satellite scenes trained on</span></div>
+      <div><b>±0.85°C</b><span>AI heat-model error</span></div>
+    </div>
+    <button id="enter">Find shade <span>→</span></button>
+    <small>Pilot · Dubai International Academic City</small>
+  </div>
+</div>
+
+<!-- ============ LEFT PANEL ============ -->
+<aside id="side">
+  <div class="topbar">
+    <div class="logo" title="Zill">ظل</div>
+    <div class="search">
+      <span class="si" aria-hidden="true">⌕</span>
+      <input id="search" placeholder="Where are you walking?" autocomplete="off" aria-label="Search places">
+      <button id="dirBtn" class="dir-btn" title="Directions" aria-label="Directions">↱</button>
+    </div>
+  </div>
+  <div class="cats" id="cats">
+    <button data-cat="uni">🎓 Universities</button>
+    <button data-cat="bus">🚌 Bus stops</button>
+    <button data-cat="food">🍽️ Food</button>
+    <button data-cat="shop">🛒 Shops</button>
+    <button data-cat="home">🏢 Residences</button>
+  </div>
+  <div id="suggest" class="suggest hidden" role="listbox"></div>
+
+  <section id="home" class="pane">
+    <div class="area-row">
+      <button id="areaBtn" class="area"><span>📍</span><b>Academic City</b><span class="live">LIVE</span><span class="caret">▾</span></button>
+    </div>
+    <div id="areaMenu" class="area-menu hidden">
+      <input id="areaSearch" placeholder="Search Dubai areas" autocomplete="off">
+      <div id="areaList"></div>
+    </div>
+    <div id="nowCard" class="now-card">
+      <div class="now-top"><span id="nowIcon">☀️</span><span id="nowTitle">Right now in Academic City</span></div>
+      <div class="now-big"><b id="nowShade">–</b><span>of footpaths are in shade</span></div>
+      <div class="now-meter"><i id="nowFill"></i></div>
+      <p id="nowTip" class="small"></p>
+    </div>
+    <div id="recentWrap">
+      <div class="sec-head"><span>Recent</span><button id="clearRecent" class="link">Clear</button></div>
+      <div id="recentList"></div>
+    </div>
+    <div id="recentEmpty" class="empty">Search a place, pick a category, or tap the map. Your walks will show up here.</div>
+    <div id="treesWrap" class="hidden">
+      <div class="sec-head"><span>My shade wishes</span><span id="treesCount" class="small"></span></div>
+      <div id="treesList"></div>
+    </div>
+  </section>
+
+  <section id="catPanel" class="pane hidden">
+    <button class="x" id="closeCat" aria-label="Close">✕</button>
+    <h2 id="catTitle"></h2>
+    <div id="catList" class="list"></div>
+  </section>
+
+  <section id="placeCard" class="pane hidden">
+    <button class="x" id="closePlace" aria-label="Close">✕</button>
+    <div class="pc-head"><span id="pcIcon" class="pc-icon"></span><div><h2 id="pcName"></h2><p id="pcKind" class="muted"></p></div></div>
+    <p id="pcSun" class="pc-sun"></p>
+    <div class="actions">
+      <button id="pcDir" class="btn primary">↱ Directions</button>
+      <button id="pcFrom" class="btn">Start here</button>
+    </div>
+    <button id="pcBus" class="bus-row hidden"></button>
+  </section>
+
+  <section id="treeCard" class="pane hidden">
+    <button class="x" id="closeTree" aria-label="Close">✕</button>
+    <div class="pc-head"><span class="pc-icon tree">🌳</span><div><h2>What if a tree grew here?</h2><p class="muted" id="treeWhere"></p></div></div>
+    <div id="treeCalc" class="muted small">Simulating the sun from 7 AM to 6 PM…</div>
+    <div id="treeStats" class="tstats hidden">
+      <div><b id="tHours">–</b><span>more hours of shade a day on the path beside it</span></div>
+      <div><b id="tMetres">–</b><span>when its shadow is on the path</span></div>
+      <div><b id="tCool">–</b><span>cooler ground in its shade*</span></div>
+      <div><b>~20 kg</b><span>CO₂ absorbed a year once grown*</span></div>
+    </div>
+    <p class="tip-g">🌱 Native <b>ghaf</b> trees suit Dubai: they need very little water once established.</p>
+    <div class="actions">
+      <button id="treeSave" class="btn primary">💚 Save as a wish</button>
+      <button id="treeRemove" class="btn">Remove</button>
+    </div>
+    <p class="muted fine">*Ground cooling from Zill's satellite-trained model. CO₂ is a typical estimate for one mature urban tree.</p>
+  </section>
+
+  <section id="dirPanel" class="pane hidden">
+    <div class="od">
+      <div class="od-rows">
+        <label class="od-row"><span class="dot a"></span><input id="fromIn" placeholder="Choose starting point" autocomplete="off"></label>
+        <label class="od-row"><span class="dot b"></span><input id="toIn" placeholder="Choose destination" autocomplete="off"></label>
+      </div>
+      <div class="od-btns"><button id="closeDir" aria-label="Close directions">✕</button><button id="swap" aria-label="Swap">⇅</button></div>
+    </div>
+    <div id="odSuggest" class="suggest inline hidden"></div>
+    <div class="who" id="who" role="group" aria-label="Who's walking?">
+      <span class="who-l">Who's walking?</span>
+      <div class="who-opts">
+        <button data-who="me" class="on">🙂 Me</button>
+        <button data-who="elderly">🧓 Elderly</button>
+        <button data-who="kids">👶 With kids</button>
+        <button data-who="health">💗 Health condition</button>
+        <button data-who="worker">👷 Outdoor worker</button>
+      </div>
+    </div>
+    <div id="routes" class="routes hidden">
+      <button class="route" data-r="zill">
+        <div class="r-top"><span class="r-name">☂ Shadiest</span><span class="r-time" id="zTime"></span></div>
+        <div class="ribbon" id="zRib"></div>
+        <div class="r-meta" id="zMeta"></div>
+      </button>
+      <button class="route" data-r="fast">
+        <div class="r-top"><span class="r-name">⚡ Fastest</span><span class="r-time" id="fTime"></span></div>
+        <div class="ribbon" id="fRib"></div>
+        <div class="r-meta" id="fMeta"></div>
+      </button>
+      <p id="verdict" class="verdict"></p>
+      <div id="safety" class="safety hidden"></div>
+      <div id="cool" class="cool hidden"></div>
+      <button id="walkIt" class="walkit">🚶 Walk it in 3D</button>
+      <button id="leaveTip" class="leave hidden"></button>
+    </div>
+    <p id="dirHint" class="muted small">Pick both points to compare routes.</p>
+  </section>
+</aside>
+
+<!-- ============ SUN DIAL ============ -->
+<div id="dial">
+  <button id="play" class="play" aria-label="Play the day">▶</button>
+  <svg id="arc" viewBox="0 0 400 104" aria-label="Drag the sun to change the time of day">
+    <defs>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop id="skyTop" offset="0" stop-color="#7cc4e8"/><stop id="skyBot" offset="1" stop-color="#ffe7c2"/></linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#ffd86b" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="0" y="0" width="400" height="88" rx="14" fill="url(#skyG)" id="skyRect"/>
+    <path id="arcPath" d="M 20 84 Q 200 -38 380 84" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="3 5"/>
+    <rect x="0" y="84" width="400" height="20" fill="#e9d9bd" rx="0"/>
+    <line x1="0" y1="84" x2="400" y2="84" stroke="#c9b28a" stroke-width="1.5"/>
+    <g id="arcTicks" font-size="9" fill="#7a6a52" text-anchor="middle"></g>
+    <circle id="bestDot" r="5" fill="#0f8f8a" stroke="#fff" stroke-width="2" visibility="hidden"><title>Best time to leave</title></circle>
+    <g id="sunG" style="cursor:grab"><circle r="22" fill="url(#sunGlow)"/><circle r="10" fill="#ffc83d" stroke="#fff" stroke-width="2.5"/></g>
+  </svg>
+  <div class="dial-side">
+    <span class="clock" id="clock">4:00 PM</span>
+    <span class="sun-info" id="sunInfo"></span>
+    <div class="dial-row"><input type="date" id="date" aria-label="Date"><span class="wx" id="weather">…</span></div>
+  </div>
+  <input type="range" id="time" min="360" max="1140" step="5" value="960" aria-label="Time of day" class="sr-only">
+</div>
+
+<!-- ============ VIEW SWITCH ============ -->
+<div id="baseSwitch" class="base-switch">
+  <button data-base="3d" class="on"><span class="th th-3d"></span>3D</button>
+  <button data-base="heat"><span class="th th-heat"></span>Heat</button>
+  <button data-base="map"><span class="th th-map"></span>Map</button>
+  <button data-base="sat"><span class="th th-sat"></span>Satellite</button>
+</div>
+<div id="heatLegend" class="heat-legend hidden">
+  <b>🔥 Heat vision</b><span class="hl-sub">Ground temperature on every footpath, predicted by Zill's satellite-trained AI</span>
+  <div class="grad"></div>
+  <div class="hl-ticks"><span id="hlMin"></span><span id="hlMid"></span><span id="hlMax"></span></div>
+  <button id="truthBtn" class="truth-btn">🛰 Compare with what the satellite measured</button>
+  <div id="truthInfo" class="truth-info hidden"></div>
+</div>
+
+<!-- ============ WALK HUD ============ -->
+<div id="walkHud" class="hud hidden">
+  <div class="hud-state" id="hudState">☂ In the shade</div>
+  <div class="hud-mid">
+    <div class="hud-stats"><span id="hudTime">0:00</span><span id="hudSun">☀️ 0:00 in sun</span></div>
+    <div class="hud-bar"><i id="hudProg"></i></div>
+  </div>
+  <button id="hudStop" aria-label="Stop">✕</button>
+</div>
+
+<div id="mapHint" class="map-hint hidden"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/suncalc.js"></script>
+<script src="app.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "description": "Routing engine evaluation: 500 random walking trips (200-1500 m) between random footpath nodes in Dubai International Academic City, per time of day, on 2026-12-01. Fastest route vs Zill route (shade priority 3).",
+  "results": [
+    {"time": "9:00",  "sun_alt_deg": 24.7, "trips": 500, "mean_shade_fastest_pct": 4.2,  "mean_shade_zill_pct": 6.8,  "pct_trips_saving_30s_plus": 14.6, "among_those_median_sun_saved_s": 66, "among_those_median_extra_walk_s": 22, "max_sun_saved_s": 148},
+    {"time": "10:30", "sun_alt_deg": 37.5, "trips": 500, "mean_shade_fastest_pct": 2.7,  "mean_shade_zill_pct": 4.3,  "pct_trips_saving_30s_plus": 11.0, "among_those_median_sun_saved_s": 70, "among_those_median_extra_walk_s": 18, "max_sun_saved_s": 123},
+    {"time": "13:00", "sun_alt_deg": 41.4, "trips": 500, "mean_shade_fastest_pct": 2.1,  "mean_shade_zill_pct": 3.8,  "pct_trips_saving_30s_plus": 10.2, "among_those_median_sun_saved_s": 64, "among_those_median_extra_walk_s": 19, "max_sun_saved_s": 116},
+    {"time": "15:30", "sun_alt_deg": 22.1, "trips": 500, "mean_shade_fastest_pct": 3.7,  "mean_shade_zill_pct": 7.1,  "pct_trips_saving_30s_plus": 19.4, "among_those_median_sun_saved_s": 69, "among_those_median_extra_walk_s": 18, "max_sun_saved_s": 167},
+    {"time": "17:00", "sun_alt_deg": 5.0,  "trips": 500, "mean_shade_fastest_pct": 14.3, "mean_shade_zill_pct": 20.5, "pct_trips_saving_30s_plus": 27.8, "among_those_median_sun_saved_s": 98, "among_those_median_extra_walk_s": 56, "max_sun_saved_s": 401}
+  ]
+}
