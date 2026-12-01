@@ -77,7 +77,7 @@ Walking graph ───── foot_traffic.py ─► traffic.json  (analysis: "o
 web/        the app: index.html, app.js, style.css, vendor/ (MapLibre, SunCalc), data/
 scripts/    data pipeline and model training (Python)
 eval/       evaluation outputs: heat-model report, routing evaluation
-pitch/      pitch deck (PDF + HTML source), pitch script
+pitch/      pitch deck (PDF + HTML source)
 docs/       screenshots for this README
 ```
 
